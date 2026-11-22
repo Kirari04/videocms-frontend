@@ -538,15 +538,11 @@ const createAdaptiveUploadController = (
             current.progress = bytesTotal > 0 ? Math.min(99, Math.floor((bytesUploaded / bytesTotal) * 100)) : 0;
             current.bytesUploaded = Math.max(Number(current.bytesUploaded || 0), bytesUploaded);
             current.bytesTotal = bytesTotal;
+            updateUploadSpeedSample(current, bytesUploaded);
             updateProgressState();
-        },
-        onAcceptedBytes(_bytesAcceptedDelta, bytesAcceptedTotal) {
-            const currentIndex = getFileIndexByUuid(uuid);
-            if (currentIndex === null) return;
-            const current = upload_queue.value[currentIndex];
-            updateUploadProgressSample(current, bytesAcceptedTotal, item.size);
             updateUploadSpeedState();
         },
+        onAcceptedBytes() {},
         onTelemetry(telemetry) {
             applyAdaptiveTelemetry(uuid, telemetry);
         },
@@ -575,7 +571,9 @@ const updateSingleUploadProgress = (
     if (currentIndex === null) return;
     const current = upload_queue.value[currentIndex];
     current.progress = bytesTotal > 0 ? Math.min(99, Math.floor((bytesUploaded / bytesTotal) * 100)) : 0;
-    updateUploadProgressSample(current, bytesUploaded, bytesTotal);
+    current.bytesUploaded = clampUploadByteValue(bytesUploaded);
+    current.bytesTotal = clampUploadByteValue(bytesTotal);
+    updateUploadSpeedSample(current, current.bytesUploaded);
     current.uploadUrl = normalizeTusUploadUrl(upload?.url) ?? upload?.url ?? current.uploadUrl;
     if (current.adaptive) {
         current.adaptive.activeChunks = current.uploading ? 1 : 0;
@@ -1013,13 +1011,9 @@ const completeUploadMetrics = (item: QueueItem) => {
     resetUploadSpeedSample(item);
 };
 
-const updateUploadProgressSample = (item: QueueItem, bytesUploaded: number, bytesTotal: number) => {
-    const uploaded = clampUploadByteValue(bytesUploaded);
-    const total = clampUploadByteValue(bytesTotal);
+const updateUploadSpeedSample = (item: QueueItem, uploaded: number) => {
     const now = Date.now();
 
-    item.bytesUploaded = uploaded;
-    item.bytesTotal = total;
     item.lastProgressBytes = uploaded;
     item.lastProgressAt = now;
 

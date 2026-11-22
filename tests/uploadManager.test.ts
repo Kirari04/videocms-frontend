@@ -214,6 +214,31 @@ afterEach(async () => {
     mock.restore();
 });
 
+test("adaptive uploads report file and queue speed before a chunk is acknowledged", async () => {
+    const clock = spyOn(Date, "now").mockReturnValue(10_000);
+    allowQuota();
+    const file = new File([new Uint8Array(4096)], "adaptive.mp4");
+    manager.addToUploadQueue([file]);
+    manager.startUploadQueue();
+    tick();
+    await flush();
+
+    expect(uploads).toHaveLength(1);
+    expect(uploads[0].options.headers?.["Upload-Concat"]).toBe("partial");
+    expect(manager.getUploadSpeed().value).toBe(0);
+
+    clock.mockReturnValue(11_500);
+    uploads[0].options.onProgress?.(768, file.size);
+
+    expect(queue.value[0].bytesUploaded).toBe(768);
+    expect(queue.value[0].speedBytesPerSecond).toBe(512);
+    expect(manager.getUploadSpeed().value).toBe(512);
+
+    manager.stopUploadQueue();
+    expect(queue.value[0].speedBytesPerSecond).toBe(0);
+    expect(manager.getUploadSpeed().value).toBe(0);
+});
+
 describe("upload queue capacity", () => {
     test("reserves three slots while quota checks wait, then transfers them to uploads", async () => {
         addFiles();
