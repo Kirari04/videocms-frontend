@@ -11,24 +11,24 @@
   },
   "devDependencies": {
     "@nuxt/devtools": "^3.4.4",
-    "@nuxt/icon": "^2.6.2",
-    "@types/node": "^24.19.2",
-    "nuxt": "^4.6.4"
+    "@nuxt/icon": "^2.6.4",
+    "@types/node": "^24.19.4",
+    "nuxt": "^4.7.1"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.4",
+    "@tailwindcss/vite": "^4.3.5",
     "apexcharts": "^3.54.1",
-    "caniuse-lite": "^1.0.30001820",
-    "daisyui": "^5.7.50",
+    "caniuse-lite": "^1.0.30001829",
+    "daisyui": "^5.8.3",
     "dayjs": "^1.11.23",
-    "sass": "^1.107.1",
-    "tailwindcss": "^4.3.4",
+    "sass": "^1.108.2",
+    "tailwindcss": "^4.3.5",
     "tus-js-client": "^4.3.1",
     "uuid": "^11.1.1",
     "vue3-apexcharts": "1.11.1"
   },
   "overrides": {
-    "glob": "^14.0.3",
-    "minimatch": "^11.0.4"
+    "glob": "^14.0.7",
+    "minimatch": "^11.0.10"
   }
 }
