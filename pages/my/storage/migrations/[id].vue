@@ -149,7 +149,7 @@ import {
     startStorageMigrationCleanup, storageMigrationStatusLabel, type StorageMigration, type StorageMigrationItem,
 } from "@/composables/storageMigrations";
 
-definePageMeta({ layout: "panel", middleware: "auth" });
+definePageMeta({ layout: "panel", middleware: ["auth", "admin"] });
 
 const route = useRoute();
 const { data: accountData } = useAccountData();

@@ -319,7 +319,7 @@
 <script lang="ts" setup>
 definePageMeta({
     layout: "panel",
-    middleware: "auth",
+    middleware: ["auth", "admin"],
 });
 
 const { data: accountData } = useAccountData();

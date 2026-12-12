@@ -34,6 +34,9 @@
 
                 <form @submit.prevent="updatePassword()" class="flex max-w-md flex-col gap-3">
                     <div class="flex flex-col gap-1.5">
+                        <label for="current-password" class="text-sm font-medium">Current password</label>
+                        <input id="current-password" v-model="currentPassword" type="password"
+                            class="input w-full" autocomplete="current-password" :disabled="isLoading" required />
                         <label for="new-password" class="text-sm font-medium">New password</label>
                         <div class="relative">
                             <input
@@ -59,13 +62,14 @@
                                 :class="['h-1 flex-1 rounded-full transition-colors', passwordStrength >= i ? 'bg-success' : 'bg-base-300']">
                             </div>
                         </div>
+                        <span v-if="passwordTooLong" class="text-xs text-error">Password must be at most 72 bytes.</span>
                         <span v-if="newPassword.length > 0 && newPassword.length < 8" class="text-xs text-error">
                             Password is too short (minimum 8 characters).
                         </span>
                     </div>
                     <div>
                         <button type="submit" class="btn btn-primary btn-sm"
-                            :disabled="isLoading || newPassword.length < 8">
+                            :disabled="isLoading || !currentPassword || passwordTooLong || newPassword.length < 8">
                             <span v-if="isLoading" class="loading loading-spinner loading-xs"></span>
                             Save changes
                         </button>
@@ -295,7 +299,9 @@ const isLoading = ref(false);
 const activeTab = ref("security");
 const showPassword = ref(false);
 
+const currentPassword = ref("");
 const newPassword = ref("");
+const passwordTooLong = computed(() => new TextEncoder().encode(newPassword.value).length > 72);
 
 const passwordStrength = computed(() => {
     let s = 0;
@@ -444,7 +450,7 @@ function showSuccess(msg: string) {
 }
 
 async function updatePassword() {
-    if (isLoading.value || isEndingSession.value || newPassword.value.length < 8) return;
+    if (isLoading.value || isEndingSession.value || !currentPassword.value || passwordTooLong.value || newPassword.value.length < 8) return;
 
     isLoading.value = true;
     err.value = '';
@@ -452,7 +458,7 @@ async function updatePassword() {
         await endSession(() => $fetch(`${conf.public.apiUrl}/account/settings`, {
             method: "put",
             headers: { Authorization: `Bearer ${token.value}` },
-            body: { NewPassword: newPassword.value },
+            body: { CurrentPassword: currentPassword.value, NewPassword: newPassword.value },
         }), 'Password changed. Sign in with your new password.');
     } catch (error: any) {
         err.value = `${error.data ? error.data : error.message}`;

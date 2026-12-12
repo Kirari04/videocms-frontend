@@ -1,4 +1,4 @@
-export const useToken = () => useCookie("token");
+export const useToken = () => useCookie<string>("vc_csrf", { sameSite: "lax", secure: import.meta.client && location.protocol === "https:", path: "/" });
 export const useTokenExpire = () =>
     useState<null | Date>("tokenExpire", () => null);
 

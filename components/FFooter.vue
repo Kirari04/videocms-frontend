@@ -12,7 +12,7 @@
                         Self-hosted video management. Retain control, ensure privacy, and stream with performance.
                     </p>
                     <div class="mt-4">
-                        <a href="https://github.com/Kirari04/videocms" target="_blank"
+                        <a href="https://github.com/Kirari04/videocms" target="_blank" rel="noopener noreferrer"
                             class="btn btn-square btn-ghost btn-sm" aria-label="GitHub repository">
                             <Icon name="lucide:github" class="h-4 w-4" />
                         </a>
@@ -24,7 +24,7 @@
                     <h3 class="mb-3 text-sm font-semibold">Product</h3>
                     <ul class="flex flex-col gap-2 text-sm">
                         <li><nuxtLink to="/" class="link-hover link text-base-content/70">Home</nuxtLink></li>
-                        <li><a href="https://videocms-docs.vercel.app/" target="_blank"
+                        <li><a href="https://videocms-docs.vercel.app/" target="_blank" rel="noopener noreferrer"
                                 class="link-hover link text-base-content/70">Documentation</a></li>
                     </ul>
                 </div>

@@ -90,6 +90,7 @@ const login = async () => {
             token: string;
         }>(`${conf.public.apiUrl}/auth/login`, {
             method: "post",
+            headers: { "X-VideoCMS-Session": "cookie" },
             body: formData,
         });
         err.value = "";

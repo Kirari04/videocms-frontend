@@ -64,7 +64,7 @@
                             title="Logs" aria-label="Show logs" @click="openLogsModal(item)">
                             <Icon name="lucide:info" class="h-3 w-3" />
                         </button>
-                        <a v-if="item.serverFile" target="_blank" :href="`${conf.public.baseUrl}/v/${item.serverFile.UUID}`"
+                        <a v-if="item.serverFile" target="_blank" rel="noopener noreferrer" :href="`${conf.public.baseUrl}/v/${item.serverFile.UUID}`"
                             class="btn btn-ghost btn-xs" title="Open" aria-label="Open video">
                             <Icon name="lucide:external-link" class="h-3 w-3" />
                         </a>
@@ -111,7 +111,7 @@
 
                                 <!-- Actions -->
                                 <div class="flex shrink-0 gap-1">
-                                    <a v-if="item.LinkUUID" target="_blank" :href="`${conf.public.baseUrl}/v/${item.LinkUUID}`"
+                                    <a v-if="item.LinkUUID" target="_blank" rel="noopener noreferrer" :href="`${conf.public.baseUrl}/v/${item.LinkUUID}`"
                                         class="btn btn-ghost btn-xs" title="Open" aria-label="Open video">
                                         <Icon name="lucide:external-link" class="h-3 w-3" />
                                     </a>

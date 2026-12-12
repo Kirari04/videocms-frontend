@@ -660,6 +660,7 @@
 </template>
 
 <script lang="ts" setup>
+import { iframeSnippet } from "~/utils/iframeSnippet";
 import { waitForBackgroundJob, type BackgroundJobAccepted } from "@/composables/backgroundJobs";
 import { v4 as uuidv4 } from "uuid";
 
@@ -1548,7 +1549,7 @@ const getExportContent = () => {
                 "web-share"
             ].filter(Boolean).join("; ");
 
-            return `${exportShowFilename.value ? "<!-- " + e.Name + " -->\n" : ""}<iframe width="${exportIframeWidth.value}" height="${exportIframeHeight.value}" src="${src}" title="Watch ${e.Name} on ${serverConfig.value.AppName}" frameborder="0" allow="${allow}" allowfullscreen></iframe>`;
+            return iframeSnippet(src, e.Name, serverConfig.value.AppName, exportIframeWidth.value, exportIframeHeight.value, allow, exportShowFilename.value);
         }
         return `${exportShowFilename.value ? "## " + e.Name + "\n" : ""}${baseUrl}/v/${e.UUID}`;
     }).join(exportSeparatorFinal.value);

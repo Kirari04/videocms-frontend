@@ -844,7 +844,7 @@
 <script lang="ts" setup>
 definePageMeta({
     layout: "panel",
-    middleware: "auth",
+    middleware: ["auth", "admin"],
 });
 
 interface S3MountConfiguration {

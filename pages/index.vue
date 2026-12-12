@@ -15,7 +15,7 @@
                     <nuxt-link to="/login" class="btn btn-primary">
                         Get started
                     </nuxt-link>
-                    <a href="https://videocms-docs.vercel.app/guide/getting-started.html" target="_blank"
+                    <a href="https://videocms-docs.vercel.app/guide/getting-started.html" target="_blank" rel="noopener noreferrer"
                         class="btn btn-ghost border-base-300">
                         Documentation
                     </a>
@@ -66,7 +66,7 @@
                 <div class="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
                     <code
                         class="rounded-field border border-base-300 bg-base-200 px-4 py-2.5 font-mono text-sm">docker pull kirari04/videocms</code>
-                    <a href="https://github.com/Kirari04/videocms" target="_blank" class="btn btn-ghost btn-sm gap-2 border-base-300">
+                    <a href="https://github.com/Kirari04/videocms" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm gap-2 border-base-300">
                         <Icon name="lucide:github" class="h-4 w-4" />
                         GitHub
                     </a>

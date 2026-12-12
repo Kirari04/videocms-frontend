@@ -237,7 +237,7 @@ import {
     type StorageMigrationPreview, type StorageMigrationSummary, type StoragePoolSummary,
 } from "@/composables/storageMigrations";
 
-definePageMeta({ layout: "panel", middleware: "auth" });
+definePageMeta({ layout: "panel", middleware: ["auth", "admin"] });
 
 const { data: accountData } = useAccountData();
 const router = useRouter();

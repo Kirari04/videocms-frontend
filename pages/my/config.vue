@@ -636,7 +636,7 @@ import { h, defineComponent } from 'vue';
 
 definePageMeta({
     layout: "panel",
-    middleware: "auth",
+    middleware: ["auth", "admin"],
 });
 
 // --- Internal Component: ByteInput ---
@@ -819,7 +819,7 @@ async function update() {
         // Reload data to ensure we have the full, correct state from the server
         await load();
 
-        successMsg.value = "Configuration saved successfully!";
+        successMsg.value = "Configuration saved. Restart the server to apply changes to CORS, trusted proxies, request size limits and rate limits.";
         setTimeout(() => successMsg.value = "", 3000);
     } catch (error: any) {
         err.value = `${error?.data || error.message}`;

@@ -24,7 +24,7 @@
                     <a
                         v-else
                         href="https://github.com/Kirari04/videocms"
-                        target="_blank"
+                        target="_blank" rel="noopener noreferrer"
                         class="btn btn-outline btn-xs ml-auto">
                         View release
                     </a>
@@ -46,7 +46,7 @@
 <script lang="ts" setup>
 definePageMeta({
     layout: "panel",
-    middleware: "auth",
+    middleware: ["auth", "admin"],
 });
 
 const { data: accountData } = useAccountData();

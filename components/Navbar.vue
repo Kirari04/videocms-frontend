@@ -11,7 +11,7 @@
             <!-- Desktop Menu -->
             <div class="hidden flex-none items-center gap-1 md:flex">
                 <nuxtLink to="/" class="btn btn-ghost btn-sm font-medium">Home</nuxtLink>
-                <a href="https://videocms-docs.vercel.app/" target="_blank" class="btn btn-ghost btn-sm font-medium">Docs</a>
+                <a href="https://videocms-docs.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm font-medium">Docs</a>
                 <nuxtLink v-if="token" to="/my" class="btn btn-ghost btn-sm font-medium">Panel</nuxtLink>
 
                 <ThemeToggle class="ml-1" />
@@ -39,7 +39,7 @@
                         <div class="flex min-h-full w-72 flex-col gap-1 border-l border-base-300 bg-base-100 p-4 text-base-content">
                             <p class="px-3 pb-1.5 text-xs font-medium text-base-content/60">Navigation</p>
                             <nuxtLink to="/" class="rounded-field px-3 py-2 text-sm font-medium hover:bg-base-200">Home</nuxtLink>
-                            <a href="https://videocms-docs.vercel.app/" target="_blank"
+                            <a href="https://videocms-docs.vercel.app/" target="_blank" rel="noopener noreferrer"
                                 class="rounded-field px-3 py-2 text-sm font-medium hover:bg-base-200">Docs</a>
                             <nuxtLink v-if="token" to="/my"
                                 class="rounded-field px-3 py-2 text-sm font-medium hover:bg-base-200">Panel</nuxtLink>
