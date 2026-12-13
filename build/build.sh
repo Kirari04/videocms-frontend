@@ -1,1 +1,0 @@
-docker build -t kirari04/videocms:panel . --push
