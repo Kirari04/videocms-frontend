@@ -4,8 +4,11 @@
 
 Follow the documentation to setup VideoCMS: [https://videocms-docs.vercel.app/](https://videocms-docs.vercel.app/)
 
-## Build
+## Build locally
 
 ```bash
-docker build --platform linux/amd64 -t kirari04/videocms:panel --push .
+bun install --frozen-lockfile
+bun run generate
 ```
+
+The generated site is in `.output/public`. Official images are published by the [VideoCMS release workflow](https://github.com/Kirari04/videocms/actions/workflows/release.yml).
